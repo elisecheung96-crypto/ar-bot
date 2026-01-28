@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang='vi'>
+<head>
+<meta charset='UTF-8'>
+<title>AR Full Guidance Bot</title>
+<style>
+ body {font-family: Arial; background:#f4f4f4; padding:20px;}
+ .container {max-width:900px; margin:auto; background:white; padding:20px; border-radius:10px;}
+ h2 {color:#006600;}
+ .item {background:#e8fff0; padding:15px; border-radius:10px; margin-bottom:15px;}
+ .question {font-weight:bold; color:#004d00; font-size:18px; margin-bottom:8px;}
+ .answer {white-space:pre-wrap; line-height:1.5;}
+ .search {width:100%; padding:12px; border-radius:8px; border:1px solid #ccc; margin-bottom:20px;}
+</style>
+</head>
+<body>
+<div class='container'>
+<h2>🤖 AR Manager – Full Guidance Bot (10 Questions)</h2>
+<input class='search' id='search' placeholder='Nhập từ khóa... (vd: BSAR, rebate, RPM...)' onkeyup='searchFAQ()'>
+<div id='results'></div>
+</div>
+<script>
+const data = [
+{
+ q:`1. Do we have any unsubstantiated balances on our Balance Sheet?`,
+ a:`A clean balance sheet reflects financial health and builds trust. All accounts must be fully reconciled and reviewed by year-end. Unsubstantiated amounts older than 3 months should be written off unless justified. Consult RAP if unreconciled > €10M or write-offs > €2M.`,
+ k:`bsar balance sheet unreconciled unsubstantiated`
+},
+{
+ q:`2. Did we update our best estimate of volume-related discounts?`,
+ a:`Conditional rebates must be accrued when probable and measurable. Example: €10/hl at 500hl + €10/hl additional at 1000hl. If updated forecast shows >1000hl, accrue €20/hl for remaining periods.`,
+ k:`rebate volume discount accrual`
+},
+{
+ q:`3. Have we reviewed bad debt provisioning rates?`,
+ a:`Provisioning rates must be updated at least annually. They must reflect historical default rates and forward-looking expectations including macroeconomic trends and customer risk profile shifts.`,
+ k:`bad debt ecl credit risk ifrs9`
+},
+{
+ q:`4. Have we recorded restructuring provisions timely and completely?`,
+ a:`A restructuring provision is recognised only when STAR criteria are met. Provision measured as best estimate of obligation; includes detailed bottom-up calculation. Discounting must be applied. Costs classify as EIA.`,
+ k:`restructuring provision eia contingency`
+},
+{
+ q:`5. Did we record RPM deposit value increases correctly?`,
+ a:`If deposit value increases and returns cannot be separated by old/new rates, remeasure liability through P&L. Mandatory RAP consultation. Deposit increases are not classified as EIA.`,
+ k:`rpm deposit liability remeasurement`
+},
+{
+ q:`6. Have we assessed useful life of RPM assets and deposit liability?`,
+ a:`Annually assess useful life with updated market loss, site loss, circulation time. Deposit liability must be validated with Supply Chain. Consult RAP if variance > €2M (useful life) or > €1M (deposit liability).`,
+ k:`rpm useful life rotation circulation`
+},
+{
+ q:`7. Have we considered climate change impact on PP&E?`,
+ a:`Useful lives & residual values must reflect climate impacts: earlier plant closure, regulation limits, transition to green energy, reduced resale value. If useful life decreases → accelerated depreciation required.`,
+ k:`climate ppe depreciation useful life`
+},
+{
+ q:`8. Have we reviewed aged AUC projects?`,
+ a:`Depreciation starts when the asset is READY FOR USE, not when usage starts. Ensure AUC is not overstated and assets are capitalised on time.`,
+ k:`auc ready for use ppe`
+},
+{
+ q:`9. Have we updated off-balance sheet commitments?`,
+ a:`Commitments (material contracts, PP&E orders, marketing agreements) must be disclosed in CIL. Contracts signed by HGP are excluded to avoid duplication.`,
+ k:`off balance cil commitments`
+},
+{
+ q:`10. Did we align year-end planning with auditors?`,
+ a:`Ensure alignment on planning, deliverables, and deadlines. Critical for February consolidation. KPMG local teams must submit reports by 19 Jan 2026.`,
+ k:`audit planning kpmg year end`
+}
+];
+function searchFAQ(){
+ let key=document.getElementById('search').value.toLowerCase();
+ let box=document.getElementById('results'); box.innerHTML='';
+ if(!key.trim())return;
+ let f=data.filter(x=>x.k.includes(key)||x.q.toLowerCase().includes(key));
+ if(f.length===0){box.innerHTML='<p>Không tìm thấy kết quả.</p>';return;}
+ f.forEach(x=>{
+   box.innerHTML+=`<div class='item'><div class='question'>${x.q}</div><div class='answer'>${x.a}</div></div>`;
+ });
+}
+</script>
+</body>
+</html>
